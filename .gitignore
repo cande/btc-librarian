@@ -15,3 +15,6 @@ _research/
 
 # Link checker cache
 .lycheecache
+
+# Claude Code's per-machine permission choices (shared .claude/settings.json is fine to commit)
+.claude/settings.local.json
