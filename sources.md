@@ -67,7 +67,7 @@ A living, machine-readable index of open Bitcoin knowledge bases, transcripts, a
 
 ### Post-quantum Bitcoin guides
 - **NicolasDorier**: [NicolasDorier/bitcoin-ecc](https://github.com/NicolasDorier/bitcoin-ecc)
-- **David Coen**: Related quantum proposal notes (link to be confirmed)
+- **David Coen**: [theDavidCoen/bitcoin-pq-proposals](https://github.com/theDavidCoen/bitcoin-pq-proposals)
 - **Type**: Curated GitHub research guides
 - **Maintainers**: [@NicolasDorier](https://x.com/NicolasDorier) & [@theDavidCoen](https://x.com/theDavidCoen)
 - **Agent use**: Canonical references for tracking quantum threats, signature proposals (SHRINCS, Tripwire, curve choices), and soft-fork discussion with primary-source links.
