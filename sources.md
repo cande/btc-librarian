@@ -92,8 +92,9 @@ Know a public Bitcoin MCP server, dataset, or knowledge repo missing from this l
 
 1. **Name & URL** (plus GitHub repo or MCP endpoint)
 2. **Type & Scope** (what data it covers)
-3. **Agent use** (one sentence on when a librarian agent should query it)
+3. **Status** (what you opened or checked, and the result, e.g. "opened the site, `/health` returned 200")
+4. **Agent use** (one sentence on when a librarian agent should query it)
 
 Prefer linking the canonical location and any existing MCP or structured interface.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full entry template and review checklist, or open an [Add a source](https://github.com/cande/btc-librarian/issues/new?template=add-source.yml) issue if you'd rather not write the PR yourself.
+See [CONTRIBUTING.md](CONTRIBUTING.md#entry-template) for the full entry template and review checklist, or open an [Add a source](https://github.com/cande/btc-librarian/issues/new?template=add-source.yml) issue if you'd rather not write the PR yourself.
