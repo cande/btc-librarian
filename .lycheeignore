@@ -1,7 +1,4 @@
 # Links the weekly link check should skip. Add a comment explaining each one.
 
-# This repository's own pages: they 404 to anonymous checkers while the repo is private.
-^https://github\.com/cande/btc-librarian
-
 # x.com blocks automated checkers, so its links fail even when the profile exists.
 ^https://x\.com/
