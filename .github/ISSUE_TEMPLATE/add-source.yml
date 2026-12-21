@@ -1,0 +1,75 @@
+name: Add a source
+description: Suggest a Bitcoin knowledge base, transcript archive, dataset, search engine, or MCP server for sources.md
+title: "Add source: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! These fields match the entry template in CONTRIBUTING.md. If you're comfortable editing Markdown, a PR to `sources.md` is even quicker.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Bitcoin Knowledge Base
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site URL
+      description: The project's own site (the canonical location, not a mirror or a post about it).
+      placeholder: https://example.org
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Leave empty if it isn't open source.
+      placeholder: https://github.com/owner/repo
+  - type: input
+    id: interface
+    attributes:
+      label: MCP endpoint or API
+      description: How an agent connects to it, if it has a structured interface.
+      placeholder: https://example.org/mcp
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Technical Engines & Protocol Indexes
+        - Podcast & Conference Transcripts
+        - Specialized Research & Domain Wikis
+        - Local Agent Wiki Tooling
+        - New section (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Type and scope
+      description: What kind of resource it is and what data it covers. Approximate size if known.
+    validations:
+      required: true
+  - type: textarea
+    id: agent-use
+    attributes:
+      label: Agent use
+      description: One sentence. When should a librarian agent query this source rather than another one?
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: Maintainer
+      description: Public handle or organization, if known.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I opened the links above and they work.
+          required: true
+        - label: I'm linking the canonical location.
+          required: true

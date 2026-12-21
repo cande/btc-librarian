@@ -1,0 +1,36 @@
+name: Broken or outdated source
+description: Report a dead link, a moved or archived project, or an outdated description in sources.md
+title: "Fix source: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry?
+      description: The heading in sources.md.
+      placeholder: Bitcoin Transcripts (Bryan Bishop et al.)
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - A link is dead
+        - The project moved
+        - The project is archived or discontinued
+        - The description or numbers are out of date
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, and what the correct information is.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: New link or evidence
+      description: The new canonical URL, an announcement, or an archived repo page.

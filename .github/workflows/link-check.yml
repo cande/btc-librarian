@@ -1,0 +1,42 @@
+name: Link check
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "examples/**"
+      - ".lycheeignore"
+      - ".github/workflows/link-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "examples/**"
+      - ".lycheeignore"
+      - ".github/workflows/link-check.yml"
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC: catches sources that go offline
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # 405: MCP endpoints answer a plain GET with "Method Not Allowed", which still proves they're up.
+          # 429: rate limiting is not a dead link.
+          args: >-
+            --no-progress
+            --accept '200..=299,405,429'
+            --max-retries 3
+            --timeout 30
+            './**/*.md'
+            'examples/*.json'
+          fail: true

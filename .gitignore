@@ -1,0 +1,17 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local environment and secrets
+.env
+.env.*
+
+# Local research material (better kept outside the repo, e.g. ../btc-librarian-private/)
+_research/
+
+# Link checker cache
+.lycheecache

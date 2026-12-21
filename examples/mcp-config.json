@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "tftc": {
+      "url": "https://mcp.tftc.io/mcp"
+    },
+    "bkb": {
+      "command": "bkb-mcp",
+      "args": [],
+      "env": {
+        "BKB_API_URL": "https://bitcoinknowledge.dev"
+      }
+    }
+  }
+}
