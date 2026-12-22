@@ -51,5 +51,6 @@ Go down this list and stop at the first step that works:
 ## Citation & Provenance Standards
 
 - **Always link primary sources**: Cite the exact BIP number, commit hash, transcript URL, or podcast episode rather than making unattributed claims.
-- **Separate consensus from commentary**: Clearly distinguish between merged protocol specs (from technical engines) and individual opinions or proposals (from transcripts and research guides).
+- **Separate proposals from deployed changes**: Say whether a change is proposed or in use. A BIP merged into the BIPs repository can still be a draft, so give its status, and for a consensus change say whether and when it activated on mainnet.
+- **Separate specs from commentary**: Keep specifications (from technical engines) apart from individual opinions (from transcripts and research guides).
 - **Flag stale or unverified info**: If a source conflicts with recent protocol changes, note the discrepancy and include a timestamp or document ID in your response.
