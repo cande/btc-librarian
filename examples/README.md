@@ -13,4 +13,4 @@ Alternative for ChatGPT: add an Action using the OpenAPI spec at `https://bitcoi
 
 ## wiki-entry.md
 
-Example Markdown note with YAML frontmatter showing how synthesized research can cite primary sources (technical index + transcripts). Follow the provenance rules in `SKILL.md`.
+Example Markdown note with YAML frontmatter showing how synthesized research cites primary sources (BIPs, pull requests, release notes, transcripts) and records in `found_via` which catalog source led to each one. Follow the provenance rules in `SKILL.md`.
