@@ -17,10 +17,8 @@ body:
     id: site
     attributes:
       label: Site URL
-      description: The project's own site (the canonical location, not a mirror or a post about it).
+      description: The project's own site (the canonical location, not a mirror or a post about it). Fill in at least one of Site URL, Repository, or MCP endpoint.
       placeholder: https://example.org
-    validations:
-      required: true
   - type: input
     id: repo
     attributes:
@@ -31,7 +29,7 @@ body:
     id: interface
     attributes:
       label: MCP endpoint or API
-      description: How an agent connects to it, if it has a structured interface.
+      description: The MCP endpoint or OpenAPI spec an agent can connect to, if there is one.
       placeholder: https://example.org/mcp
   - type: dropdown
     id: section
@@ -49,21 +47,27 @@ body:
     id: scope
     attributes:
       label: Type and scope
-      description: What kind of resource it is and what data it covers. Approximate size if known.
+      description: What kind of resource it is and what data it covers. If you give a size, mark it approximate and say when you counted.
     validations:
       required: true
   - type: textarea
     id: agent-use
     attributes:
       label: Agent use
-      description: One sentence. When should a librarian agent query this source rather than another one?
+      description: One sentence. When should a librarian agent query this source?
     validations:
       required: true
   - type: input
     id: maintainer
     attributes:
       label: Maintainer
-      description: Public handle or organization, if known.
+      description: The public handle of the owner shown on the project's site or repository, if you know it.
+  - type: input
+    id: checked
+    attributes:
+      label: What you checked
+      description: What you opened or tested, and when. This becomes the entry's Status line.
+      placeholder: "2026-12-22: site and repo open; /health returned 200"
   - type: checkboxes
     id: checks
     attributes:

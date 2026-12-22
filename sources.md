@@ -21,7 +21,7 @@ An index of open Bitcoin knowledge bases, transcript archives, and MCP endpoints
 - **Site**: [bitcoinsearch.xyz](https://bitcoinsearch.xyz)
 - **Repo**: [bitcoinsearch/bitcoinsearch-app](https://github.com/bitcoinsearch/bitcoinsearch-app)
 - **Type**: Open-source search engine with a web interface
-- **Scope**: Bitcoin's technical ecosystem: documentation, mailing lists, and developer discussion
+- **Scope**: Bitcoin's technical ecosystem: documentation, mailing lists, Bitcoin Stack Exchange, and developer discussion; its results also include Bitcoin Optech pages and btctranscripts.com transcripts
 - **Maintainer**: [bitcoinsearch](https://github.com/bitcoinsearch) (GitHub organization)
 - **Status**: Live (checked 2026-12-22): site 200 OK. The former ChatBTC interface (chat.bitcoinsearch.xyz) no longer resolves, and its repo `bitcoinsearch/chat-btc` is archived.
 - **Agent use**: Run a keyword search over Bitcoin technical writing in a browser, for example to find a document that BKB doesn't index.

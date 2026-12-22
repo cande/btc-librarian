@@ -23,10 +23,10 @@ Use the entry template in [CONTRIBUTING.md](CONTRIBUTING.md#entry-template). Don
 
 | If you change… | Also check… |
 |---|---|
-| A section in `sources.md` | The matching routing category in `SKILL.md` |
+| A section in `sources.md` | The matching routing category in `SKILL.md`, and the **Section** dropdown in `.github/ISSUE_TEMPLATE/add-source.yml` |
 | An MCP endpoint in `sources.md` | `examples/mcp-config.json` and `examples/README.md` |
 | Files or folders | The "Repository structure" list in `README.md` |
-| The entry template | `.github/ISSUE_TEMPLATE/add-source.yml` and `.github/PULL_REQUEST_TEMPLATE.md` |
+| The entry template | `.github/ISSUE_TEMPLATE/add-source.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, and the "Adding a source" list in `sources.md` |
 
 ## Pull requests
 

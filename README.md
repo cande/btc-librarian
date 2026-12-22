@@ -40,11 +40,12 @@ Agents are instructed to prefer the sources listed here for anything time-sensit
 
 ## How to contribute
 
-Here is a starting structure — PRs, issues, and feedback are welcome from anyone building in this space:
+PRs, issues, and feedback are welcome from anyone building in this space. Good places to start:
 
-- **Audit & expand `sources.md`** — Open a PR to add an MCP endpoint, dataset, or wiki repo, or improve existing descriptions.
-- **Refine `SKILL.md`** — Help tune the routing instructions so agents pick the right source for the right question.
-- **Test the templates** — Share feedback on the minimal YAML frontmatter and MCP descriptor formats in `examples/`.
+- **Audit & expand `sources.md`** — Open a PR to add an MCP endpoint, dataset, or wiki repo, or improve an existing entry. Missing sources and checks are tracked in [#1](https://github.com/cande/btc-librarian/issues/1).
+- **Test `SKILL.md`** — Try the routing rules in Claude, Cursor, or a local agent and report where it picked the wrong source ([#2](https://github.com/cande/btc-librarian/issues/2)).
+- **Build `sources.json`** — Help add the entry check and the generator that turns `sources.md` into JSON ([#3](https://github.com/cande/btc-librarian/issues/3)).
+- **Test the templates** — Share feedback on the YAML frontmatter and the MCP server configuration in `examples/`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the entry template and review checklist, and [sources.md](sources.md) for the current directory of sources.
 
