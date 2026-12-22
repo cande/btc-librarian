@@ -1,33 +1,50 @@
 ---
 name: btc-librarian
-description: Route Bitcoin research queries across specialized MCP servers, transcripts, and domain wikis with verifiable source citations.
+description: Routes Bitcoin research questions to the right source in the btc-librarian catalog (MCP servers, hosted APIs, transcript archives, research guides) and cites primary sources. Use when a question is about Bitcoin or Lightning protocol development (BIPs, BOLTs, consensus rules, commits and PRs, mailing lists, IRC, Delving Bitcoin), Bitcoin history, open-source mining, post-quantum proposals, or what someone said in a Bitcoin talk, podcast, or X Space.
 ---
 
 # Bitcoin Librarian Agent Instructions
 
-When answering questions about Bitcoin protocol development, history, mining, or ecosystem discussions, **do not rely solely on base model training memory**. Always query live MCP endpoints and curated sources first so answers are fresh, synthesized, and properly cited.
+Look up Bitcoin answers that are time-sensitive, precise, or contested in a source from the catalog, and cite it. Use what you already know only for stable background explanations, and say when you do.
+
+The catalog is [`sources.md`](sources.md), next to this file. If it isn't there, read the [copy on GitHub](https://raw.githubusercontent.com/cande/btc-librarian/main/sources.md). Each entry gives the source's links, what it covers, a dated **Status**, and an **Agent use** line. Skip entries whose Status is `Offline` or `Archived`.
 
 ---
 
 ## Source Routing Rules (By Category)
 
-Consult `sources.md` and route your query to the right specialized layer:
+Each category matches a section of `sources.md`.
 
-1. **Technical Engines & Protocol Indexes** (`bkb-mcp`, Bitcoin Search)
-   - **When to use**: BIPs, BOLTs, consensus rules, Bitcoin Core commits/PRs, mailing list threads, IRC logs, and Delving Bitcoin discussions.
-   - **Action**: Query **Bitcoin Knowledge Base** (bitcoinknowledge.dev / `bkb-mcp` or OpenAPI) first for exact technical history, commit hashes, and BIP cross-references. The hosted endpoint is currently live with ~1.22M indexed documents.
+1. **Technical Engines & Protocol Indexes** (Bitcoin Knowledge Base, Bitcoin Search)
+   - **When to use**: BIPs, BOLTs, consensus rules, Bitcoin Core and Lightning commits and PRs, mailing list threads, IRC logs, Delving Bitcoin, and Optech newsletters.
+   - **Action**: Start with **Bitcoin Knowledge Base (BKB)**. It looks up specs by number, finds the commits and PRs behind a change, and searches the full text of all its sources. Use the `bkb-mcp` server if it is connected; otherwise call the hosted API (see [When no MCP server is connected](#when-no-mcp-server-is-connected)).
+   - **Bitcoin Search**: use it when BKB returns nothing useful, or to find a talk and a mailing-list thread on the same topic in one search, since its results also include btctranscripts.com transcripts. Search links take the form `https://bitcoinsearch.xyz/?search=<query>`. The results don't come through as plain text, so open the link with a browser tool or give it to the user.
 
-2. **Podcast & Conference Transcripts** (btctranscripts.com, TFTC MCP, bitcoinpodsearch.com)
-   - **When to use**: Historical conference talks, spoken commentary, developer interviews, and broader ecosystem debates.
-   - **Action**: Check Bryan Bishop / btctranscripts.com for technical conference talks. Query the TFTC MCP or bitcoinpodsearch.com for podcast discussions and guest attribution.
+2. **Podcast & Conference Transcripts** (Bitcoin Transcripts, TFTC MCP, Bitcoin Pod Search)
+   - **When to use**: What someone said in a conference talk, meetup, developer meeting, podcast, or X Space.
+   - **Action**:
+     - Talks, meetups, and developer meetings: search **btctranscripts.com**, or its repository, where each transcript is a Markdown file.
+     - TFTC interviews and The Commoner newsletter: query the **TFTC MCP** server.
+     - Which podcasts or X Spaces covered a topic or featured a guest: use **Bitcoin Pod Search** (bitcoinpodsearch.com).
+     - Cite the transcript or episode, with a timestamp when the source gives one.
 
-3. **Specialized Research & Domain Wikis** (shrincs.review, 256 Foundation, post-quantum guides)
-   - **When to use**: Active cryptographic signature reviews, open-source mining hardware/pools, or quantum-resistance proposals.
-   - **Action**: Route directly to the domain-specific repository or proposal tracker listed in `sources.md` rather than generic web searches.
+3. **Specialized Research & Domain Wikis** (shrincs.review, 256 Foundation, post-quantum research notes and guide)
+   - **When to use**: Reviews of signature proposals, open-source mining hardware, firmware, and pools, or post-quantum upgrade proposals.
+   - **Action**: Go to the site or repository listed in `sources.md` rather than a general web search. These proposals are still changing, so give the date of what you read.
 
-4. **Local Agent Wiki Tooling** (nvk/llm-wiki)
-   - **When to use**: Saving synthesized research back to a local knowledge base so insights compound across sessions.
-   - **Action**: Format generated wiki notes using YAML frontmatter (see `examples/wiki-entry.md`) and keep raw sources distinct from compiled articles.
+4. **Local Agent Wiki Tooling** (LLM Wiki)
+   - **When to use**: Saving research to a local knowledge base so it builds up across sessions.
+   - **Action**: Write wiki notes with YAML frontmatter as in [`examples/wiki-entry.md`](examples/wiki-entry.md) (if it isn't next to this file, use the [copy on GitHub](https://raw.githubusercontent.com/cande/btc-librarian/main/examples/wiki-entry.md)), and keep raw sources separate from compiled articles.
+
+---
+
+## When no MCP server is connected
+
+Go down this list and stop at the first step that works:
+
+1. **Hosted API.** If you can fetch URLs, call BKB's REST API with plain GET requests, for example `https://bitcoinknowledge.dev/search?q=package+relay` or `https://bitcoinknowledge.dev/bip/331`. All endpoints are described in its [OpenAPI spec](https://bitcoinknowledge.dev/openapi.json).
+2. **Site or repository.** Open the source's site or GitHub repository from `sources.md`. Transcripts and research notes are plain Markdown in their repositories.
+3. **Nothing reachable.** Answer from what you know, say that you couldn't check a source, and name the source the user can check.
 
 ---
 
@@ -36,5 +53,3 @@ Consult `sources.md` and route your query to the right specialized layer:
 - **Always link primary sources**: Cite the exact BIP number, commit hash, transcript URL, or podcast episode rather than making unattributed claims.
 - **Separate consensus from commentary**: Clearly distinguish between merged protocol specs (from technical engines) and individual opinions or proposals (from transcripts and research guides).
 - **Flag stale or unverified info**: If a source conflicts with recent protocol changes, note the discrepancy and include a timestamp or document ID in your response.
-
-Prefer the federated sources in this repository over parametric training memory for anything time-sensitive, precise, or contested. Use base-model knowledge only for foundational explanations, and note when you are doing so.
