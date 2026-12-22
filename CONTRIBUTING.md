@@ -22,25 +22,30 @@ Small PRs are easiest to review: one source or one routing change per PR.
 
 ## Entry template
 
-Add the entry under the matching section heading in `sources.md`. Leave out lines that don't apply.
+Add the entry under the matching section heading in `sources.md`. Keep the lines in this order and leave out the ones that don't apply.
 
 ```markdown
 ### <Name>
 - **Site**: [example.org](https://example.org)
 - **Repo**: [owner/repo](https://github.com/owner/repo)
 - **MCP**: https://example.org/mcp
+- **OpenAPI**: https://example.org/openapi.json
 - **Type**: <hosted API, MCP server, markdown repository, search engine, …>
-- **Scope**: <what data it covers, with approximate size if known>
-- **Maintainer**: [@handle](https://x.com/handle)
-- **Status**: <Live, Archived or Offline, and what you checked, e.g. "200 OK on /health">
+- **Scope**: <what data it covers; mark any count approximate and dated, e.g. "~1.2M documents as of 2026-12-22">
+- **Maintainer**: [@handle](https://github.com/handle)
+- **Status**: Live (checked YYYY-MM-DD): <what you checked and the result, e.g. "200 OK on /health">
 - **Agent use**: <one sentence: when should a librarian agent query this?>
 ```
+
+- **Required**: Type, Scope, Maintainer, Status, Agent use, and at least one of Site, Repo or MCP.
+- **Maintainer**: the public handle of the owner shown at the canonical location, such as the repository owner or the person or organization the site names. Link the profile where that is shown, and add "(GitHub organization)" after an organization. If you can't find an owner, write "to be confirmed".
+- **Status** starts with `Live`, `Archived` or `Offline`, then the date you checked in parentheses, then what you checked. An MCP endpoint that answers a plain GET with `405` counts as live.
 
 If your source doesn't fit an existing section, add a new section **and** a matching routing rule in `SKILL.md` in the same PR.
 
 ## Fixing or retiring a source
 
-Don't delete an entry silently. Set **Status** to `Offline` or `Archived`, say what you checked, and name the replacement if there is one. Entries can be removed in a later cleanup.
+Don't delete an entry silently. Set **Status** to `Offline` or `Archived`, say what you checked, and name the replacement if there is one, for example `Archived (checked 2026-12-22): repo archived; replaced by owner/new-repo`. Entries can be removed in a later cleanup.
 
 ## Review checklist
 

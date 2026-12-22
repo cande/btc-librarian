@@ -1,76 +1,101 @@
 # Bitcoin Knowledge Sources & MCP Directory
 
-A living, machine-readable index of open Bitcoin knowledge bases, transcripts, and MCP endpoints. **btc-librarian** acts as the switchboard—pointing your agent to the right specialized backend rather than duplicating their content.
+An index of open Bitcoin knowledge bases, transcript archives, and MCP endpoints. **btc-librarian** is the switchboard: it points your agent to the right specialized source instead of copying its content. Every entry follows the [entry template](CONTRIBUTING.md#entry-template), so agents and scripts can read it line by line.
 
 ---
 
 ## Technical Engines & Protocol Indexes
-*Best for BIPs, BOLTs, commits, mailing lists, and deep protocol engineering.*
+*For BIPs, BOLTs, commits, mailing lists, and deep protocol engineering.*
 
 ### Bitcoin Knowledge Base (BKB)
 - **Site**: [bitcoinknowledge.dev](https://bitcoinknowledge.dev)
 - **Repo**: [tnull/bitcoin-knowledge-base](https://github.com/tnull/bitcoin-knowledge-base)
-- **Type**: Hosted REST/OpenAPI + local Rust MCP server (`bkb-mcp`)
-- **Scope**: ~1.22M indexed technical documents (209 BIPs, ~196k commits, 422k+ GitHub comments, BitcoinTalk, Delving Bitcoin, mailing lists, IRC logs, Optech newsletters, and more)
-- **Status**: Live hosted endpoint (200 OK on `/health`); codebase stable with low recent activity
-- **Agent use**: Primary technical backbone for protocol history, BIP lookups, commit/PR cross-references, and developer discussions. Prefer this MCP or API first for protocol and code questions.
+- **OpenAPI**: https://bitcoinknowledge.dev/openapi.json
+- **Type**: Hosted REST API with an OpenAPI spec, plus a local MCP server (`bkb-mcp`, over stdio)
+- **Scope**: ~1.22M documents as of 2026-12-22: BIPs, BOLTs, bLIPs, LUDs, and Cashu NUTs; issues, PRs, reviews, and commits from Bitcoin and Lightning projects on GitHub and Forgejo; the bitcoin-dev and lightning-dev mailing lists; IRC logs; Delving Bitcoin; BitcoinTalk technical boards; Optech newsletters
+- **Maintainer**: [@tnull](https://github.com/tnull)
+- **Status**: Live (checked 2026-12-22): 200 OK on `/health` and `/openapi.json`
+- **Agent use**: Look up a BIP, BOLT, or other spec by number, find the commits and PRs behind a change, or trace a concept through mailing lists, IRC, and forums.
 
 ### Bitcoin Search
 - **Site**: [bitcoinsearch.xyz](https://bitcoinsearch.xyz)
-- **Repo**: [bitcoinsearch/bitcoinsearch-app](https://github.com/bitcoinsearch/bitcoinsearch-app) (org: [bitcoinsearch](https://github.com/bitcoinsearch))
-- **Type**: Open-source search engine
+- **Repo**: [bitcoinsearch/bitcoinsearch-app](https://github.com/bitcoinsearch/bitcoinsearch-app)
+- **Type**: Open-source search engine with a web interface
 - **Scope**: Bitcoin's technical ecosystem: documentation, mailing lists, and developer discussion
-- **Status**: Live. The former ChatBTC interface (chat.bitcoinsearch.xyz) is offline and its repo `bitcoinsearch/chat-btc` was archived in 2026.
-- **Agent use**: Secondary technical search corpus when Bitcoin Knowledge Base has no result.
+- **Maintainer**: [bitcoinsearch](https://github.com/bitcoinsearch) (GitHub organization)
+- **Status**: Live (checked 2026-12-22): site 200 OK. The former ChatBTC interface (chat.bitcoinsearch.xyz) no longer resolves, and its repo `bitcoinsearch/chat-btc` is archived.
+- **Agent use**: Run a keyword search over Bitcoin technical writing in a browser, for example to find a document that BKB doesn't index.
 
 ---
 
 ## Podcast & Conference Transcripts
-*Best for spoken commentary, historical talks, and guest insights.*
+*For spoken commentary, historical talks, and guest insights.*
 
-### Bitcoin Transcripts (Bryan Bishop et al.)
-- **Primary**: [diyhpl.us/wiki/transcripts](https://diyhpl.us/wiki/transcripts/)
-- **Also**: [btctranscripts.com](https://btctranscripts.com)
-- **Type**: Open markdown repository (500–600+ talks)
-- **Maintainer**: Bryan Bishop (kanzure) & community
-- **Agent use**: Ingest or cite community-reviewed conference, meetup, and developer meeting transcripts. Strong for exact historical quotes.
+### Bitcoin Transcripts
+- **Site**: [btctranscripts.com](https://btctranscripts.com)
+- **Repo**: [bitcointranscripts/bitcointranscripts](https://github.com/bitcointranscripts/bitcointranscripts)
+- **Type**: Markdown transcript archive with a website
+- **Scope**: ~1,200 transcripts of Bitcoin and Lightning conference talks, meetups, developer meetings, and podcasts, some also translated into Spanish or Chinese (file count in the repo, 2026-12-22). The project grew out of kanzure's [diyhpluswiki](https://github.com/kanzure/diyhpluswiki), whose own transcripts are at [diyhpl.us/wiki/transcripts](https://diyhpl.us/wiki/transcripts/).
+- **Maintainer**: [bitcointranscripts](https://github.com/bitcointranscripts) (GitHub organization)
+- **Status**: Live (checked 2026-12-22): site 200 OK; repo last pushed 2026-11-13
+- **Agent use**: Find what a speaker said in a specific talk, meeting, or interview, and cite the transcript.
 
-### TFTC Podcast MCP
-- **Site**: [tftc.io](https://tftc.io)
-- **MCP**: https://mcp.tftc.io/mcp (search TFTC transcripts + related content; see tftc.io/ai)
+### TFTC MCP
+- **Site**: [tftc.io](https://tftc.io) (MCP setup: [tftc.io/ai](https://tftc.io/ai))
+- **MCP**: https://mcp.tftc.io/mcp
+- **Type**: Hosted MCP server, free, no account needed
+- **Scope**: TFTC podcast interviews and their transcripts, The Commoner newsletter, and live ETF-flow and Treasury data
 - **Maintainer**: [@MartyBent](https://x.com/MartyBent)
-- **Agent use**: Query TFTC transcripts and related material with citations and timestamps.
+- **Status**: Live (checked 2026-12-22): the MCP endpoint answers GET with 405 (expected); tftc.io/ai 200 OK
+- **Agent use**: Find what was said on the TFTC podcast or in The Commoner, with links to the source.
 
 ### Bitcoin Pod Search
 - **Site**: [bitcoinpodsearch.com](https://www.bitcoinpodsearch.com)
 - **Repo**: [matteopelleg/bitcoinpodsearch](https://github.com/matteopelleg/bitcoinpodsearch)
-- **Type**: Podcast search engine (~30,000 episodes)
+- **Type**: Open-source podcast search engine
+- **Scope**: Transcripts of Bitcoin podcasts, taken from each podcast's feed, plus recorded X Spaces from some Bitcoin shows, transcribed by the project. Updated daily.
 - **Maintainer**: [@matteopelleg](https://x.com/matteopelleg)
-- **Agent use**: Cross-reference spoken discussions and guest appearances across the broader Bitcoin podcast ecosystem. Open source.
+- **Status**: Live (checked 2026-12-22): site 200 OK; repo last pushed 2026-12-22
+- **Agent use**: Find which Bitcoin podcasts or X Spaces discussed a topic or featured a guest.
 
 ---
 
 ## Specialized Research & Domain Wikis
-*Best for active proposals, post-quantum research, and mining infrastructure.*
+*For active proposals, post-quantum research, and mining infrastructure.*
 
-### SHRINCS / signature proposal review
+### shrincs.review
 - **Site**: [shrincs.review](https://shrincs.review)
-- **Type**: Agent-reviewed cryptographic proposal
-- **Maintainer**: [@Rob1Ham](https://x.com/Rob1Ham)
-- **Agent use**: Live example of agents reviewing cryptographic specs and filing structured findings.
+- **Repo**: [shrincsnet/shrincs.review](https://github.com/shrincsnet/shrincs.review)
+- **Type**: Open security review carried out by contributors' agents
+- **Scope**: Public findings on SHRINCS, a draft specification for compact hash-based Bitcoin signatures, and on its implementations at pinned versions. Each finding has its own page and is checked by other reviewers.
+- **Maintainer**: [@Rob1Ham](https://github.com/Rob1Ham) (project owner, per the site's About page)
+- **Status**: Live (checked 2026-12-22): site 200 OK, results dated 2026-12-22
+- **Agent use**: Look up reviewed findings on SHRINCS, or connect an agent to take part in the review.
 
-### 256 Foundation / open mining stack
+### 256 Foundation
 - **Site**: [256foundation.org](https://256foundation.org)
-- **Type**: Open-source mining knowledge and project documentation
-- **Maintainer**: 256 Foundation
-- **Agent use**: Grounding answers on open-source mining hardware (Ember One), firmware (Mujina), control boards, pools (Hydrapool), and related ecosystem work.
+- **Type**: Project site and documentation for an open-source mining stack
+- **Scope**: Ember One (hashboard), Libre Board (control board), Mujina (firmware), Hydrapool (mining pool), and the foundation's grants
+- **Maintainer**: [256foundation](https://github.com/256foundation) (GitHub organization)
+- **Status**: Live (checked 2026-12-22): site 200 OK
+- **Agent use**: Answer questions about open-source mining hardware, firmware, and pool software, linking each project's own documentation.
 
-### Post-quantum Bitcoin guides
-- **NicolasDorier**: [NicolasDorier/bitcoin-ecc](https://github.com/NicolasDorier/bitcoin-ecc)
-- **David Coen**: [theDavidCoen/bitcoin-pq-proposals](https://github.com/theDavidCoen/bitcoin-pq-proposals)
-- **Type**: Curated GitHub research guides
-- **Maintainers**: [@NicolasDorier](https://x.com/NicolasDorier) & [@theDavidCoen](https://x.com/theDavidCoen)
-- **Agent use**: Canonical references for tracking quantum threats, signature proposals (SHRINCS, Tripwire, curve choices), and soft-fork discussion with primary-source links.
+### Bitcoin post-quantum research notes
+- **Repo**: [NicolasDorier/bitcoin-ecc](https://github.com/NicolasDorier/bitcoin-ecc)
+- **Type**: Markdown research notes
+- **Scope**: Terminology, proposals, and primary sources for Bitcoin cryptography and post-quantum migration, with a glossary and a source list
+- **Maintainer**: [@NicolasDorier](https://x.com/NicolasDorier)
+- **Status**: Live (checked 2026-12-22): repo 200 OK, last pushed 2026-12-20
+- **Agent use**: Compare post-quantum upgrade proposals and find the original posts behind each argument.
+
+### Bitcoin post-quantum upgrade proposals
+- **Site**: [thedavidcoen.github.io/bitcoin-pq-proposals](https://thedavidcoen.github.io/bitcoin-pq-proposals/)
+- **Repo**: [theDavidCoen/bitcoin-pq-proposals](https://github.com/theDavidCoen/bitcoin-pq-proposals)
+- **Type**: Interactive guide in English, Italian, and Spanish, public domain
+- **Scope**: The post-quantum upgrade proposals side by side: the Delving design, SHRINCS, P-521 Tripwire, Hashcover, and LNP/BP
+- **Maintainer**: [@theDavidCoen](https://x.com/theDavidCoen)
+- **Status**: Live (checked 2026-12-22): site and repo 200 OK, last pushed 2026-12-21
+- **Agent use**: Give an overview of the post-quantum proposals, or point a reader to an Italian or Spanish version.
 
 ---
 
@@ -78,11 +103,13 @@ A living, machine-readable index of open Bitcoin knowledge bases, transcripts, a
 *Tools to run your own personal librarian agent on top of these sources.*
 
 ### LLM Wiki
-- **Repo**: [nvk/llm-wiki](https://github.com/nvk/llm-wiki)
 - **Site**: [llm-wiki.net](https://llm-wiki.net)
-- **Type**: Local AI wiki generator and agent skill
+- **Repo**: [nvk/llm-wiki](https://github.com/nvk/llm-wiki)
+- **Type**: Agent plugin and skill (Claude Code, Codex, and others, or a portable AGENTS.md)
+- **Scope**: Tooling, not a data source: your own agents research, ingest sources, and compile a local Markdown wiki. Obsidian-compatible.
 - **Maintainer**: [@nvk](https://x.com/nvk)
-- **Agent use**: Spin up a local Markdown wiki maintained by your own agent, pulling from the endpoints and sources above. Git-friendly and Obsidian-compatible.
+- **Status**: Live (checked 2026-12-22): site 200 OK; repo last pushed 2026-10-25
+- **Agent use**: Build and maintain your own local Bitcoin wiki that cites the sources above.
 
 ---
 
@@ -90,10 +117,11 @@ A living, machine-readable index of open Bitcoin knowledge bases, transcripts, a
 
 Know a public Bitcoin MCP server, dataset, or knowledge repo missing from this list? Open a PR adding an entry with:
 
-1. **Name & URL** (plus GitHub repo or MCP endpoint)
-2. **Type & Scope** (what data it covers)
-3. **Status** (what you opened or checked, and the result, e.g. "opened the site, `/health` returned 200")
-4. **Agent use** (one sentence on when a librarian agent should query it)
+1. **Name & URL** (site, GitHub repo, or MCP endpoint: at least one, plus an OpenAPI spec if there is one)
+2. **Type & Scope** (what data it covers, with any count marked approximate and dated)
+3. **Maintainer** (the public handle of the owner shown at the canonical location)
+4. **Status** (`Live`, `Archived` or `Offline`, the date you checked, and what you checked, e.g. `Live (checked 2026-12-22): 200 OK on /health`)
+5. **Agent use** (one sentence on when a librarian agent should query it)
 
 Prefer linking the canonical location and any existing MCP or structured interface.
 

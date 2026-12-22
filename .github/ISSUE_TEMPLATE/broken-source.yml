@@ -7,7 +7,7 @@ body:
     attributes:
       label: Which entry?
       description: The heading in sources.md.
-      placeholder: Bitcoin Transcripts (Bryan Bishop et al.)
+      placeholder: Bitcoin Transcripts
     validations:
       required: true
   - type: dropdown
