@@ -99,6 +99,20 @@ An index of open Bitcoin knowledge bases, transcript archives, and MCP endpoints
 
 ---
 
+## Bitcoin Book Catalogs
+*For books about Bitcoin: finding titles by author, year, or topic.*
+
+### Nakamoto Library
+- **Site**: [nakamotolibrary.org](https://nakamotolibrary.org)
+- **Repo**: [matteopelleg/nakamoto-library](https://github.com/matteopelleg/nakamoto-library)
+- **Type**: Curated book catalog website, with its source code in a public git repository
+- **Scope**: ~165 English titles as of 2026-12-22, published 2008 to 2026 (the catalog opens with the 2008 Bitcoin whitepaper). Each title has its own page with the author, publication date, a short description, an Amazon buy link, and the BTC price on its publication date. The catalog data is in `src/data/books.ts` in the repo. The site has no API, sitemap, or JSON feed.
+- **Maintainer**: [@matteopelleg](https://x.com/matteopelleg)
+- **Status**: Live (checked 2026-12-22): site 200 OK, all ~165 titles listed on the homepage; repo public, `main` at fda84a2
+- **Agent use**: Find English books about Bitcoin by title, author, or publication year, or check which books on a topic exist, and link the book's catalog page.
+
+---
+
 ## Local Agent Wiki Tooling
 *Tools to run your own personal librarian agent on top of these sources.*
 
