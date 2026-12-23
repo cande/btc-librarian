@@ -38,6 +38,7 @@ Add the entry under the matching section heading in `sources.md`. Keep the lines
 ```
 
 - **Required**: Type, Scope, Maintainer, Status, Agent use, and at least one of Site, Repo or MCP.
+- **Scope**: what the source covers: subjects, kinds of material, languages and date range, with an approximate, dated size if you have one. Keep it to one or two sentences. How an agent gets at the data goes in **Type** or **Agent use**, not here.
 - **Maintainer**: the public handle of the owner shown at the canonical location, such as the repository owner or the person or organization the site names. Link the profile where that is shown, and add "(GitHub organization)" after an organization. If you can't find an owner, write "to be confirmed".
 - **Status** starts with `Live`, `Archived` or `Offline`, then the date you checked in parentheses, then what you checked. An MCP endpoint that answers a plain GET with `405` counts as live.
 

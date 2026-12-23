@@ -35,10 +35,10 @@ An index of open Bitcoin knowledge bases, transcript archives, and MCP endpoints
 - **Site**: [btctranscripts.com](https://btctranscripts.com)
 - **Repo**: [bitcointranscripts/bitcointranscripts](https://github.com/bitcointranscripts/bitcointranscripts)
 - **Type**: Markdown transcript archive with a website
-- **Scope**: ~1,200 transcripts of Bitcoin and Lightning conference talks, meetups, developer meetings, and podcasts, some also translated into Spanish or Chinese (file count in the repo, 2026-12-22). The project grew out of kanzure's [diyhpluswiki](https://github.com/kanzure/diyhpluswiki), whose own transcripts are at [diyhpl.us/wiki/transcripts](https://diyhpl.us/wiki/transcripts/).
+- **Scope**: ~1,200 transcripts of Bitcoin and Lightning conference talks, meetups, developer meetings, and podcasts, some also translated into Spanish or Chinese (file count in the repo, 2026-12-22)
 - **Maintainer**: [bitcointranscripts](https://github.com/bitcointranscripts) (GitHub organization)
 - **Status**: Live (checked 2026-12-22): site 200 OK; repo last pushed 2026-11-13
-- **Agent use**: Find what a speaker said in a specific talk, meeting, or interview, and cite the transcript.
+- **Agent use**: Find what a speaker said in a specific talk, meeting, or interview, and cite the transcript; for a talk that isn't there, try [diyhpl.us/wiki/transcripts](https://diyhpl.us/wiki/transcripts/), the older collection by kanzure that this project grew out of.
 
 ### TFTC MCP
 - **Site**: [tftc.io](https://tftc.io) (MCP setup: [tftc.io/ai](https://tftc.io/ai))
@@ -67,7 +67,7 @@ An index of open Bitcoin knowledge bases, transcript archives, and MCP endpoints
 - **Site**: [shrincs.review](https://shrincs.review)
 - **Repo**: [shrincsnet/shrincs.review](https://github.com/shrincsnet/shrincs.review)
 - **Type**: Open security review carried out by contributors' agents
-- **Scope**: Public findings on SHRINCS, a draft specification for compact hash-based Bitcoin signatures, and on its implementations at pinned versions. Each finding has its own page and is checked by other reviewers.
+- **Scope**: Public findings on SHRINCS, a draft specification for compact hash-based Bitcoin signatures, and on its implementations at pinned versions, each finding checked by other reviewers
 - **Maintainer**: [@Rob1Ham](https://github.com/Rob1Ham) (project owner, per the site's About page)
 - **Status**: Live (checked 2026-12-22): site 200 OK, results dated 2026-12-22
 - **Agent use**: Look up reviewed findings on SHRINCS, or connect an agent to take part in the review.
@@ -118,7 +118,7 @@ An index of open Bitcoin knowledge bases, transcript archives, and MCP endpoints
 Know a public Bitcoin MCP server, dataset, or knowledge repo missing from this list? Open a PR adding an entry with:
 
 1. **Name & URL** (site, GitHub repo, or MCP endpoint: at least one, plus an OpenAPI spec if there is one)
-2. **Type & Scope** (what data it covers, with any count marked approximate and dated)
+2. **Type & Scope** (what kind of resource it is, then what it covers in one or two sentences, with any count marked approximate and dated)
 3. **Maintainer** (the public handle of the owner shown at the canonical location)
 4. **Status** (`Live`, `Archived` or `Offline`, the date you checked, and what you checked, e.g. `Live (checked 2026-12-22): 200 OK on /health`)
 5. **Agent use** (one sentence on when a librarian agent should query it)

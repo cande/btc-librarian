@@ -47,7 +47,7 @@ body:
     id: scope
     attributes:
       label: Type and scope
-      description: What kind of resource it is and what data it covers. If you give a size, mark it approximate and say when you counted.
+      description: What kind of resource it is and how an agent gets at the data, then what it covers (subjects, kinds of material, languages, date range) in one or two sentences. If you give a size, mark it approximate and say when you counted.
     validations:
       required: true
   - type: textarea
