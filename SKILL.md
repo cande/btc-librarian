@@ -34,7 +34,7 @@ Each category matches a section of `sources.md`.
 
 4. **Bitcoin Book Catalogs** (Nakamoto Library)
    - **When to use**: Finding books about Bitcoin, by title, author, publication year, or topic, or checking when a book was published.
-   - **Action**: Open **nakamotolibrary.org**, where each book has its own page. The full catalog is in `src/data/books.ts` in the site's repository, since the site has no API or JSON feed.
+   - **Action**: Search the site, or the catalog file linked in `sources.md`, by title, author, or year. Link a book's page only at an address taken from the site's own links, and check that the page title names the book: the site answers every address, so a mistyped one shows the homepage instead of an error.
 
 5. **Local Agent Wiki Tooling** (LLM Wiki)
    - **When to use**: Saving research to a local knowledge base so it builds up across sessions.
