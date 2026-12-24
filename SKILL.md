@@ -1,6 +1,6 @@
 ---
 name: btc-librarian
-description: Routes Bitcoin research questions to the right source in the btc-librarian catalog (MCP servers, hosted APIs, transcript archives, research guides) and cites primary sources. Use when a question is about Bitcoin or Lightning protocol development (BIPs, BOLTs, consensus rules, commits and PRs, mailing lists, IRC, Delving Bitcoin), Bitcoin history, open-source mining, post-quantum proposals, or what someone said in a Bitcoin talk, podcast, or X Space.
+description: Routes Bitcoin research questions to the right source in the btc-librarian catalog (MCP servers, hosted APIs, transcript archives, research guides) and cites primary sources. Use when a question is about Bitcoin or Lightning protocol development (BIPs, BOLTs, consensus rules, commits and PRs, mailing lists, IRC, Delving Bitcoin), Bitcoin history, books about Bitcoin, open-source mining, post-quantum proposals, or what someone said in a Bitcoin talk, podcast, or X Space.
 ---
 
 # Bitcoin Librarian Agent Instructions
@@ -32,7 +32,11 @@ Each category matches a section of `sources.md`.
    - **When to use**: Reviews of signature proposals, open-source mining hardware, firmware, and pools, or post-quantum upgrade proposals.
    - **Action**: Go to the site or repository listed in `sources.md` rather than a general web search. These proposals are still changing, so give the date of what you read.
 
-4. **Local Agent Wiki Tooling** (LLM Wiki)
+4. **Bitcoin Book Catalogs** (Nakamoto Library)
+   - **When to use**: Finding books about Bitcoin, by title, author, publication year, or topic, or checking when a book was published.
+   - **Action**: Search the site, or the catalog file linked in `sources.md`, by title, author, or year. Link a book's page only at an address taken from the site's own links, and check that the page title names the book: the site answers every address, so a mistyped one shows the homepage instead of an error.
+
+5. **Local Agent Wiki Tooling** (LLM Wiki)
    - **When to use**: Saving research to a local knowledge base so it builds up across sessions.
    - **Action**: Write wiki notes with YAML frontmatter as in [`examples/wiki-entry.md`](examples/wiki-entry.md) (if it isn't next to this file, use the [copy on GitHub](https://raw.githubusercontent.com/cande/btc-librarian/main/examples/wiki-entry.md)), and keep raw sources separate from compiled articles.
 
